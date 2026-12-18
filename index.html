@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>월 목표 매출 달성 판정기 (C형)</title>
+    <meta
+      name="description"
+      content="월 목표 매출, 현재 달성 매출, 추가 계약 매출을 바탕으로 예상 총매출과 목표 달성 여부를 판정하는 웹 애플리케이션 (제작자: 이동주)"
+    />
+    <meta property="og:title" content="월 목표 매출 달성 판정기 (C형)" />
+    <meta
+      property="og:description"
+      content="월 목표 매출, 현재 달성 매출, 추가 계약 매출을 바탕으로 예상 총매출과 목표 달성 여부를 판정하는 웹 애플리케이션 (제작자: 이동주)"
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <script defer src="./script.js"></script>
+  </head>
+  <body>
+    <div class="page-wrapper">
+      <header class="app-header">
+        <div class="header-text">
+          <h1 class="app-title">월 목표 매출 달성 판정기 (C형)</h1>
+          <p class="app-author">제작자: 이동주</p>
+        </div>
+        <p class="header-subtitle">
+          현재 매출과 추가 계약 매출을 합산하여 월 목표 달성 여부를 즉시 판정합니다.
+        </p>
+      </header>
+
+      <main class="main-card" aria-label="매출 달성 판정 계산기">
+        <div class="card-grid">
+          <section class="input-section" aria-labelledby="input-heading">
+            <div class="section-header">
+              <h2 id="input-heading" class="section-title">매출 정보 입력</h2>
+              <span class="unit-note">단위: 만원</span>
+            </div>
+
+            <form id="sales-form" class="sales-form" novalidate>
+              <div class="field-group">
+                <label for="target-sales" class="field-label">
+                  월 목표 매출 <span class="unit-text">(만원)</span>
+                </label>
+                <div class="input-wrapper">
+                  <input
+                    id="target-sales"
+                    name="targetSales"
+                    type="number"
+                    min="0"
+                    step="any"
+                    inputmode="decimal"
+                    placeholder="예: 500"
+                    autocomplete="off"
+                    required
+                  />
+                  <span class="input-suffix" aria-hidden="true">만원</span>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="current-sales" class="field-label">
+                  현재 달성 매출 <span class="unit-text">(만원)</span>
+                </label>
+                <div class="input-wrapper">
+                  <input
+                    id="current-sales"
+                    name="currentSales"
+                    type="number"
+                    min="0"
+                    step="any"
+                    inputmode="decimal"
+                    placeholder="예: 380"
+                    autocomplete="off"
+                    required
+                  />
+                  <span class="input-suffix" aria-hidden="true">만원</span>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="additional-sales" class="field-label">
+                  추가 계약 매출 <span class="unit-text">(만원)</span>
+                </label>
+                <div class="input-wrapper">
+                  <input
+                    id="additional-sales"
+                    name="additionalSales"
+                    type="number"
+                    min="0"
+                    step="any"
+                    inputmode="decimal"
+                    placeholder="예: 120"
+                    autocomplete="off"
+                    required
+                  />
+                  <span class="input-suffix" aria-hidden="true">만원</span>
+                </div>
+              </div>
+
+              <div
+                id="error-message"
+                class="error-banner"
+                role="alert"
+                aria-live="assertive"
+                hidden
+              >
+                <svg
+                  class="status-icon"
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-5a.75.75 0 01.75.75v4.5a.75.75 0 01-1.5 0v-4.5A.75.75 0 0110 5zm0 10a1 1 0 100-2 1 1 0 000 2z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+                <span id="error-text">값을 확인해 주세요</span>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" id="calculate-btn" class="btn-primary">
+                  계산하기
+                </button>
+                <button type="button" id="reset-btn" class="btn-secondary">
+                  초기화
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <section class="result-section" aria-labelledby="result-heading">
+            <div class="section-header">
+              <h2 id="result-heading" class="section-title">판정 결과</h2>
+              <span id="rate-label" class="rate-label" hidden></span>
+            </div>
+
+            <div id="result-empty" class="result-empty">
+              <p class="empty-title">매출 금액을 입력한 뒤 계산하기를 눌러주세요.</p>
+              <p class="empty-desc">
+                예상 총매출과 월 목표 대비 달성 여부, 목표 미달 시 부족액을 확인할 수 있습니다.
+              </p>
+            </div>
+
+            <div id="result-content" class="result-content" aria-live="polite" hidden>
+              <div id="status-box" class="status-box">
+                <div class="status-row">
+                  <span id="status-icon-wrap" class="status-icon-wrap" aria-hidden="true"></span>
+                  <div class="status-text-group">
+                    <span class="status-kicker">목표 달성 판정</span>
+                    <strong id="judgement-text" class="judgement-text"></strong>
+                  </div>
+                </div>
+                <p id="shortfall-text" class="shortfall-text" hidden></p>
+              </div>
+
+              <div class="metrics-list">
+                <div class="metric-item metric-highlight">
+                  <span class="metric-label">예상 총매출</span>
+                  <span id="expected-total-text" class="metric-value"></span>
+                </div>
+                <div class="metric-item">
+                  <span class="metric-label">월 목표 매출</span>
+                  <span id="target-display-text" class="metric-value-sub"></span>
+                </div>
+                <div class="metric-item">
+                  <span class="metric-label">계산식</span>
+                  <span id="formula-text" class="metric-formula"></span>
+                </div>
+              </div>
+
+              <div class="progress-block">
+                <div class="progress-header">
+                  <span>목표 달성률</span>
+                  <span id="progress-percent" class="progress-percent">0%</span>
+                </div>
+                <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+                  <div id="progress-fill" class="progress-fill"></div>
+                  <div class="threshold-marker" title="목표 근접 기준 (90%)"></div>
+                </div>
+                <div class="progress-legend">
+                  <span>0%</span>
+                  <div class="legend-right">
+                    <span class="legend-threshold">근접 기준 90%</span>
+                    <span>100%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="criteria-guide">
+              <h3 class="criteria-title">판정 기준</h3>
+              <ul class="criteria-list">
+                <li>
+                  <span class="criteria-name status-dot-achieved">목표 달성</span>
+                  <span class="criteria-desc">예상 총매출이 월 목표 매출 이상</span>
+                </li>
+                <li>
+                  <span class="criteria-name status-dot-near">목표 근접</span>
+                  <span class="criteria-desc">목표의 90% 이상 ~ 100% 미만</span>
+                </li>
+                <li>
+                  <span class="criteria-name status-dot-missed">목표 미달</span>
+                  <span class="criteria-desc">목표의 90% 미만</span>
+                </li>
+              </ul>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "월 목표 매출 달성 판정기 (C형)",
+  "description": "월 목표 매출, 현재 달성 매출, 추가 계약 매출을 바탕으로 예상 총매출과 목표 달성 여부를 판정하는 순수 HTML/CSS/JavaScript 웹 애플리케이션 (제작자: 이동주)",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

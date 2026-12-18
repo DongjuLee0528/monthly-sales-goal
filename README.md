@@ -1,11 +1,39 @@
-<div align="center">
+# 월 목표 매출 달성 판정기 (C형)
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+- **제작자:** 이동주
+- **구성:** 순수 HTML / CSS / JavaScript (빌드 과정 및 외부 서버 불필요)
 
-  <h1>Built with AI Studio</h2>
+## 주요 기능
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+1. **매출 입력 및 합산 계산**
+   - `월 목표 매출 (만원)`, `현재 달성 매출 (만원)`, `추가 계약 매출 (만원)`을 입력합니다.
+   - `계산하기` 버튼을 누르면 `예상 총매출 = 현재 달성 매출 + 추가 계약 매출`을 계산하여 출력합니다.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+2. **목표 달성 여부 판정**
+   - **목표 달성:** 예상 총매출이 월 목표 매출 이상인 경우
+   - **목표 근접:** 목표 달성은 아니지만 예상 총매출이 월 목표 매출의 90% 이상(정확히 90% 포함)인 경우
+   - **목표 미달:** 예상 총매출이 월 목표 매출의 90% 미만인 경우
 
-</div>
+3. **부족분 안내 및 입력 검증**
+   - 목표 달성이 아닌 경우 `목표까지 OOO만원 부족` 형태로 부족액을 함께 안내합니다.
+   - 목표 달성인 경우 부족액은 표시하지 않습니다.
+   - 빈칸, 음수, 숫자가 아닌 잘못된 값이 입력되면 `값을 확인해 주세요` 메시지를 표시합니다. (`0`은 정상 숫자로 처리)
+
+## 파일 구조
+
+```text
+├── index.html   # 화면 구조 및 입력/결과 마크업
+├── style.css    # 카드형 반응형 UI 및 상태별 스타일
+├── script.js    # 입력 검증, 예상 총매출 계산, 판정 로직
+└── README.md    # 프로젝트 소개 및 사용 안내
+```
+
+## 사용 방법
+
+### 로컬 실행
+- `index.html` 파일을 웹 브라우저로 바로 열면 즉시 실행됩니다.
+
+### GitHub Pages 배포
+1. `index.html`, `style.css`, `script.js`, `README.md` 파일을 GitHub 저장소에 업로드합니다.
+2. 저장소의 **Settings > Pages**에서 배포 브랜치(`main`)와 루트(`/`) 폴더를 선택해 저장합니다.
+3. 상대 경로(`./style.css`, `./script.js`)를 사용하므로 서브 경로(`https://username.github.io/repo-name/`)에서도 정상 동작합니다.
