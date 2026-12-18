@@ -22,9 +22,7 @@
 ## 파일 구조
 
 ```text
-├── index.html   # 화면 구조 및 입력/결과 마크업
-├── style.css    # 카드형 반응형 UI 및 상태별 스타일
-├── script.js    # 입력 검증, 예상 총매출 계산, 판정 로직
+├── index.html   # HTML, CSS, JavaScript가 통합된 단일 실행 파일
 └── README.md    # 프로젝트 소개 및 사용 안내
 ```
 
@@ -34,6 +32,6 @@
 - `index.html` 파일을 웹 브라우저로 바로 열면 즉시 실행됩니다.
 
 ### GitHub Pages 배포
-1. `index.html`, `style.css`, `script.js`, `README.md` 파일을 GitHub 저장소에 업로드합니다.
+1. `index.html`, `README.md` 파일을 GitHub 저장소에 업로드합니다.
 2. 저장소의 **Settings > Pages**에서 배포 브랜치(`main`)와 루트(`/`) 폴더를 선택해 저장합니다.
-3. 상대 경로(`./style.css`, `./script.js`)를 사용하므로 서브 경로(`https://username.github.io/repo-name/`)에서도 정상 동작합니다.
+3. 단일 파일 구조이므로 서브 경로(`https://username.github.io/repo-name/`)에서도 별도 설정 없이 바로 동작합니다.
